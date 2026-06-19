@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日文入門 N5 — 第一階段</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --border: #e2e0da;
+    --primary: #2b5aa0;
+    --accent: #c94a1a;
+    --text: #1a1a1a;
+    --muted: #666;
+    --green: #2e7d5e;
+    --yellow: #c87c00;
+    --radius: 10px;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  #sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+  }
+
+  #sidebar-header {
+    padding: 20px 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #sidebar-header h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  #sidebar-header p {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  #progress-bar-wrap {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #progress-bar-wrap .label {
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+  }
+
+  #progress-bar-bg {
+    background: var(--border);
+    border-radius: 99px;
+    height: 6px;
+  }
+
+  #progress-bar-fill {
+    background: var(--primary);
+    height: 6px;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  #lesson-list {
+    flex: 1;
+    padding: 8px 0;
+  }
+
+  .lesson-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+    border-left: 3px solid transparent;
+  }
+
+  .lesson-btn:hover { background: #f0ede8; }
+
+  .lesson-btn.active {
+    background: #eef2fa;
+    border-left-color: var(--primary);
+  }
+
+  .lesson-btn .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .lesson-btn.done .num {
+    background: var(--green);
+    color: white;
+  }
+
+  .lesson-btn.active .num {
+    background: var(--primary);
+    color: white;
+  }
+
+  .lesson-btn .info { flex: 1; min-width: 0; }
+
+  .lesson-btn .info .title {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lesson-btn .info .sub {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ===== MAIN ===== */
+  #main {
+    flex: 1;
+    padding: 28px 32px;
+    overflow-y: auto;
+    max-width: 900px;
+  }
+
+  #lesson-header { margin-bottom: 20px; }
+
+  #lesson-header .phase {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  #lesson-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  #lesson-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ===== TABS ===== */
+  #tab-bar {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+  }
+
+  .tab-btn {
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+    margin-bottom: -1px;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* ===== STUDY MODE ===== */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 18px 0 10px;
+  }
+
+  .kana-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .kana-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 72px;
+    padding: 10px 4px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.1s;
+    position: relative;
+  }
+
+  .kana-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-color: var(--primary);
+  }
+
+  .kana-card .speak-icon {
+    position: absolute;
+    top: 3px; right: 4px;
+    font-size: 9px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+
+  .kana-card:hover .speak-icon { opacity: 0.5; }
+
+  .kana-card .jp {
+    font-size: 26px;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .kana-card .ro {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .kana-card .grp {
+    font-size: 9px;
+    color: #aaa;
+    margin-top: 2px;
+  }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .vocab-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .vocab-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  }
+
+  .vocab-card .jp {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .vocab-card .reading {
+    font-size: 11px;
+    color: var(--primary);
+    margin-top: 2px;
+  }
+
+  .vocab-card .meaning {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .vocab-card .example {
+    font-size: 11px;
+    color: #999;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .rule-box {
+    background: #eef2fa;
+    border: 1px solid #c5d2ed;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .rule-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .rule-box p, .rule-box li {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.7;
+  }
+
+  .rule-box ul { padding-left: 16px; }
+
+  .grammar-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:12px; cursor:pointer; transition:border-color .15s,box-shadow .15s; }
+  .grammar-card:hover { border-color:var(--primary); box-shadow:0 2px 10px rgba(0,0,0,.07); }
+  .grammar-card .pattern { font-size:22px; font-weight:700; color:var(--primary); }
+  .grammar-card .meaning { font-size:13px; color:var(--muted); margin-top:3px; }
+  .grammar-card .example { font-size:13px; margin-top:8px; padding:8px 10px; background:#f7f6f3; border-radius:6px; cursor:pointer; }
+  .grammar-card .example .jp { font-size:14px; }
+  .grammar-card .example .tr { font-size:12px; color:var(--muted); margin-top:3px; }
+
+  .phase-divider { font-size:10px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:0.8px; padding:10px 12px 4px; opacity:.7; }
+
+  .combination-table {
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .combination-table th, .combination-table td {
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    text-align: center;
+  }
+
+  .combination-table th {
+    background: #f0ede8;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .combination-table td:first-child {
+    background: #f7f6f3;
+    font-weight: 700;
+  }
+
+  /* ===== FLASHCARD MODE ===== */
+  #flashcard-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  #fc-progress {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  #fc-card-wrap {
+    perspective: 1000px;
+    width: 340px;
+    height: 220px;
+    cursor: pointer;
+    margin-bottom: 20px;
+  }
+
+  #fc-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease;
+  }
+
+  #fc-inner.flipped { transform: rotateY(180deg); }
+
+  .fc-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+  }
+
+  #fc-front {
+    background: var(--surface);
+  }
+
+  #fc-back {
+    background: #eef2fa;
+    transform: rotateY(180deg);
+  }
+
+  #fc-front .char {
+    font-size: 72px;
+    line-height: 1;
+  }
+
+  #fc-front .hint {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 12px;
+  }
+
+  #fc-back .reading {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  #fc-back .meaning {
+    font-size: 16px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  #fc-back .example {
+    font-size: 12px;
+    color: #999;
+    margin-top: 6px;
+    text-align: center;
+    padding: 0 20px;
+    font-style: italic;
+  }
+
+  #fc-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .fc-btn {
+    padding: 8px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+
+  .fc-btn:hover { background: #f0ede8; }
+
+  .fc-btn.primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .fc-btn.primary:hover { background: #1e4585; }
+
+  #fc-shuffle-btn {
+    font-size: 11px;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-top: 12px;
+  }
+
+  /* ===== QUIZ MODE ===== */
+  #quiz-view { max-width: 580px; }
+
+  #quiz-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  #quiz-progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+  }
+
+  #quiz-progress-bar-fill {
+    height: 6px;
+    background: var(--primary);
+    border-radius: 99px;
+    transition: width 0.3s;
+  }
+
+  #quiz-q-num { font-size: 12px; color: var(--muted); }
+
+  #quiz-question {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  #quiz-question-char {
+    font-size: 64px;
+    text-align: center;
+    margin: 16px 0 20px;
+    line-height: 1;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .quiz-option {
+    padding: 14px 12px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.15s;
+  }
+
+  .quiz-option:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef2fa;
+  }
+
+  .quiz-option.correct {
+    border-color: var(--green);
+    background: #edf7f3;
+    color: var(--green);
+  }
+
+  .quiz-option.wrong {
+    border-color: var(--accent);
+    background: #fdf0ec;
+    color: var(--accent);
+  }
+
+  .quiz-option:disabled { cursor: default; }
+
+  #quiz-feedback {
+    font-size: 13px;
+    min-height: 20px;
+    margin-bottom: 14px;
+    color: var(--muted);
+  }
+
+  #quiz-next-btn {
+    padding: 10px 28px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  #quiz-next-btn:hover { background: #1e4585; }
+
+  #quiz-result {
+    text-align: center;
+    padding: 30px 0;
+  }
+
+  #quiz-result .score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  #quiz-result .score-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+
+  #quiz-result .score-label {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  #quiz-result h3 { font-size: 18px; margin-bottom: 8px; }
+  #quiz-result p { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+  #quiz-result .btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  /* ===== DONE BADGE ===== */
+  .done-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #edf7f3;
+    border: 1px solid #b2deca;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 680px) {
+    #sidebar { width: 56px; min-width: 56px; }
+    #sidebar-header p, .lesson-btn .info, #progress-bar-wrap .label span:last-child { display: none; }
+    .lesson-btn { padding: 10px; justify-content: center; }
+    #main { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sidebar-header">
+    <h1>🇯🇵 日文 N5</h1>
+    <p>第一階段：文字與發音基礎</p>
+  </div>
+  <div id="progress-bar-wrap">
+    <div class="label">
+      <span>整體進度</span>
+      <span id="progress-text">0 / 10 堂</span>
+    </div>
+    <div id="progress-bar-bg">
+      <div id="progress-bar-fill"></div>
+    </div>
+  </div>
+  <div id="lesson-list"></div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+  <div id="lesson-header">
+    <div class="phase">第一階段</div>
+    <h2 id="lesson-title">請選擇一堂課開始學習</h2>
+    <p id="lesson-subtitle">← 從左側選單選擇課程</p>
+  </div>
+
+  <div id="tab-bar" style="display:none">
+    <button class="tab-btn active" onclick="switchTab('study')">📖 學習</button>
+    <button class="tab-btn" onclick="switchTab('flashcard')">🃏 單字卡</button>
+    <button class="tab-btn" onclick="switchTab('quiz')">✏️ 測驗</button>
+  </div>
+
+  <div id="study-view"></div>
+  <div id="flashcard-view" style="display:none"></div>
+  <div id="quiz-view" style="display:none"></div>
+</main>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const LESSONS = [
+  {
+    id: 1,
+    title: '平假名（あ行〜な行）',
+    subtitle: '25字・清音發音規則',
+    desc: '學習平假名前25個字，掌握日文基本母音與清音的書寫與發音。',
+    type: 'kana',
+    groups: [
+      { label: 'あ行', items: [['あ','a'],['い','i'],['う','u'],['え','e'],['お','o']] },
+      { label: 'か行', items: [['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko']] },
+      { label: 'さ行', items: [['さ','sa'],['し','shi'],['す','su'],['せ','se'],['そ','so']] },
+      { label: 'た行', items: [['た','ta'],['ち','chi'],['つ','tsu'],['て','te'],['と','to']] },
+      { label: 'な行', items: [['な','na'],['に','ni'],['ぬ','nu'],['ね','ne'],['の','no']] },
+    ],
+    rules: [
+      { title: '五個母音', body: 'あ(a)、い(i)、う(u)、え(e)、お(o) 是所有假名的基礎，每一行都以母音結尾。' },
+      { title: '特殊讀音', body: 'し = shi（不是 si）、ち = chi（不是 ti）、つ = tsu（不是 tu），這三個要特別記。' },
+    ]
+  },
+  {
+    id: 2,
+    title: '平假名（は行〜ん）＋濁音',
+    subtitle: '46字完整・濁音・半濁音',
+    desc: '完成平假名剩餘字母，並學習加上「゛」與「゜」產生的濁音與半濁音。',
+    type: 'kana',
+    groups: [
+      { label: 'は行', items: [['は','ha'],['ひ','hi'],['ふ','fu'],['へ','he'],['ほ','ho']] },
+      { label: 'ま行', items: [['ま','ma'],['み','mi'],['む','mu'],['め','me'],['も','mo']] },
+      { label: 'や行', items: [['や','ya'],['ゆ','yu'],['よ','yo']] },
+      { label: 'ら行', items: [['ら','ra'],['り','ri'],['る','ru'],['れ','re'],['ろ','ro']] },
+      { label: 'わ行・ん', items: [['わ','wa'],['を','wo'],['ん','n']] },
+      { label: '濁音（が〜ど）', items: [['が','ga'],['ぎ','gi'],['ぐ','gu'],['げ','ge'],['ご','go'],['ざ','za'],['じ','ji'],['ず','zu'],['ぜ','ze'],['ぞ','zo'],['だ','da'],['ぢ','ji'],['づ','zu'],['で','de'],['ど','do']] },
+      { label: '濁音（ば行）＋半濁音（ぱ行）', items: [['ば','ba'],['び','bi'],['ぶ','bu'],['べ','be'],['ぼ','bo'],['ぱ','pa'],['ぴ','pi'],['ぷ','pu'],['ぺ','pe'],['ぽ','po']] },
+    ],
+    rules: [
+      { title: '濁音「゛」', body: '在か・さ・た・は行假名右上加「゛」變成濁音：か→が、さ→ざ、た→だ、は→ば。' },
+      { title: '半濁音「゜」', body: '只有は行可以加「゜」：は→ぱ、ひ→ぴ、ふ→ぷ、へ→ぺ、ほ→ぽ（pa/pi/pu/pe/po）。' },
+      { title: 'ふ 的讀音', body: 'ふ = fu（不是 hu），嘴唇輕輕閉合吹氣。' },
+    ]
+  },
+  {
+    id: 3,
+    title: '拗音・促音・長音',
+    subtitle: 'きゃ/っ/ー 特殊拼寫規則',
+    desc: '學習三種特殊音節：拗音（組合音）、促音（停頓音）、長音（延長音）。',
+    type: 'compound',
+    combos: [
+      { base: 'き', items: [['きゃ','kya'],['きゅ','kyu'],['きょ','kyo']] },
+      { base: 'し', items: [['しゃ','sha'],['しゅ','shu'],['しょ','sho']] },
+      { base: 'ち', items: [['ちゃ','cha'],['ちゅ','chu'],['ちょ','cho']] },
+      { base: 'に', items: [['にゃ','nya'],['にゅ','nyu'],['にょ','nyo']] },
+      { base: 'ひ', items: [['ひゃ','hya'],['ひゅ','hyu'],['ひょ','hyo']] },
+      { base: 'み', items: [['みゃ','mya'],['みゅ','myu'],['みょ','myo']] },
+      { base: 'り', items: [['りゃ','rya'],['りゅ','ryu'],['りょ','ryo']] },
+      { base: 'ぎ', items: [['ぎゃ','gya'],['ぎゅ','gyu'],['ぎょ','gyo']] },
+      { base: 'じ', items: [['じゃ','ja'],['じゅ','ju'],['じょ','jo']] },
+      { base: 'び', items: [['びゃ','bya'],['びゅ','byu'],['びょ','byo']] },
+      { base: 'ぴ', items: [['ぴゃ','pya'],['ぴゅ','pyu'],['ぴょ','pyo']] },
+    ],
+    rules: [
+      { title: '拗音（ようおん）', body: 'き・し・ち・に・ひ・み・り 等 + 小寫的や・ゆ・よ，合成一個音節。例：きゃ = kya、しゅ = shu、ちょ = cho。' },
+      { title: '促音「っ」（そくおん）', body: '小寫的 っ 代表停頓，相當於下一個子音加倍。例：きって（kitte 郵票）、ざっし（zasshi 雜誌）。' },
+      { title: '長音（ちょうおん）', body: '片假名用「ー」延長母音。平假名長音規則：あ段+あ、い段+い、う段+う、え段+い、お段+う。例：おかあさん（okaasan 媽媽）。' },
+    ],
+    vocabExamples: [
+      { jp: 'きって', ro: 'kitte', meaning: '郵票（促音）' },
+      { jp: 'ざっし', ro: 'zasshi', meaning: '雜誌（促音）' },
+      { jp: 'しゃしん', ro: 'shashin', meaning: '照片（拗音）' },
+      { jp: 'おちゃ', ro: 'ocha', meaning: '茶（拗音）' },
+      { jp: 'おかあさん', ro: 'okaasan', meaning: '媽媽（長音）' },
+      { jp: 'おにいさん', ro: 'oniisan', meaning: '哥哥（長音）' },
+    ]
+  },
+  {
+    id: 4,
+    title: '片假名（ア行〜ナ行）',
+    subtitle: '25字・對照平假名',
+    desc: '學習片假名前25個字，片假名主要用於外來語、擬聲語、強調。',
+    type: 'kana',
+    groups: [
+      { label: 'ア行', items: [['ア','a'],['イ','i'],['ウ','u'],['エ','e'],['オ','o']] },
+      { label: 'カ行', items: [['カ','ka'],['キ','ki'],['ク','ku'],['ケ','ke'],['コ','ko']] },
+      { label: 'サ行', items: [['サ','sa'],['シ','shi'],['ス','su'],['セ','se'],['ソ','so']] },
+      { label: 'タ行', items: [['タ','ta'],['チ','chi'],['ツ','tsu'],['テ','te'],['ト','to']] },
+      { label: 'ナ行', items: [['ナ','na'],['ニ','ni'],['ヌ','nu'],['ネ','ne'],['ノ','no']] },
+    ],
+    rules: [
+      { title: '片假名的用途', body: '① 外來語：コーヒー（咖啡）、テレビ（電視）② 外國人名/地名：アメリカ、トム ③ 擬聲語：ドキドキ（心跳加速）④ 強調詞語。' },
+      { title: '容易混淆的字', body: 'ウ vs ワ，ア vs マ，ソ vs ン，ツ vs シ — 注意筆畫方向！ツ 的兩撇是向右下，シ 是向右。' },
+    ]
+  },
+  {
+    id: 5,
+    title: '片假名（ハ行〜ン）＋外來語',
+    subtitle: '完整46字・特殊外來語音',
+    desc: '完成片假名，並學習 ファ、ティ、ヴ 等英語外來語特有的音節表記。',
+    type: 'kana',
+    groups: [
+      { label: 'ハ行', items: [['ハ','ha'],['ヒ','hi'],['フ','fu'],['ヘ','he'],['ホ','ho']] },
+      { label: 'マ行', items: [['マ','ma'],['ミ','mi'],['ム','mu'],['メ','me'],['モ','mo']] },
+      { label: 'ヤ行', items: [['ヤ','ya'],['ユ','yu'],['ヨ','yo']] },
+      { label: 'ラ行', items: [['ラ','ra'],['リ','ri'],['ル','ru'],['レ','re'],['ロ','ro']] },
+      { label: 'ワ行・ン', items: [['ワ','wa'],['ヲ','wo'],['ン','n']] },
+      { label: '外來語特殊音', items: [['ヴ','vu'],['ファ','fa'],['フィ','fi'],['フェ','fe'],['フォ','fo'],['ティ','ti'],['トゥ','tu'],['ディ','di'],['デュ','dyu'],['ウィ','wi'],['ウェ','we'],['ウォ','wo']] },
+    ],
+    rules: [
+      { title: '外來語讀音規則', body: '英文 "coffee" → コーヒー（ko-hi）、"television" → テレビ（te-re-bi）。注意母音延長用「ー」。' },
+      { title: '常見外來語', body: 'アイスクリーム（冰淇淋）、コンビニ（便利商店）、スマホ（智慧型手機）、バス（公車）、タクシー（計程車）。' },
+    ],
+    loanwords: [
+      { jp: 'コーヒー', ro: 'kōhī', meaning: '咖啡' },
+      { jp: 'テレビ', ro: 'terebi', meaning: '電視' },
+      { jp: 'バス', ro: 'basu', meaning: '公車' },
+      { jp: 'タクシー', ro: 'takushī', meaning: '計程車' },
+      { jp: 'レストラン', ro: 'resutoran', meaning: '餐廳' },
+      { jp: 'ホテル', ro: 'hoteru', meaning: '飯店' },
+      { jp: 'スマホ', ro: 'sumaho', meaning: '智慧型手機' },
+      { jp: 'コンビニ', ro: 'konbini', meaning: '便利商店' },
+    ]
+  },
+  {
+    id: 6,
+    title: '漢字入門：數字・日期・時間',
+    subtitle: '一〜千・曜日・時分',
+    desc: '學習日文最常用的數字、日期與時間表達，是日常生活不可缺少的基礎。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '數字',
+        items: [
+          { jp: '一', ro: 'いち / ichi', meaning: '1' },
+          { jp: '二', ro: 'に / ni', meaning: '2' },
+          { jp: '三', ro: 'さん / san', meaning: '3' },
+          { jp: '四', ro: 'し・よん / shi/yon', meaning: '4' },
+          { jp: '五', ro: 'ご / go', meaning: '5' },
+          { jp: '六', ro: 'ろく / roku', meaning: '6' },
+          { jp: '七', ro: 'しち・なな / shichi/nana', meaning: '7' },
+          { jp: '八', ro: 'はち / hachi', meaning: '8' },
+          { jp: '九', ro: 'く・きゅう / ku/kyū', meaning: '9' },
+          { jp: '十', ro: 'じゅう / jū', meaning: '10' },
+          { jp: '百', ro: 'ひゃく / hyaku', meaning: '100' },
+          { jp: '千', ro: 'せん / sen', meaning: '1000' },
+        ]
+      },
+      {
+        label: '星期',
+        items: [
+          { jp: '月曜日', ro: 'げつようび', meaning: '星期一' },
+          { jp: '火曜日', ro: 'かようび', meaning: '星期二' },
+          { jp: '水曜日', ro: 'すいようび', meaning: '星期三' },
+          { jp: '木曜日', ro: 'もくようび', meaning: '星期四' },
+          { jp: '金曜日', ro: 'きんようび', meaning: '星期五' },
+          { jp: '土曜日', ro: 'どようび', meaning: '星期六' },
+          { jp: '日曜日', ro: 'にちようび', meaning: '星期日' },
+        ]
+      },
+      {
+        label: '月份・時間',
+        items: [
+          { jp: '一月', ro: 'いちがつ', meaning: '一月' },
+          { jp: '六月', ro: 'ろくがつ', meaning: '六月' },
+          { jp: '十二月', ro: 'じゅうにがつ', meaning: '十二月' },
+          { jp: '〜時', ro: '〜じ', meaning: '〜點' },
+          { jp: '〜分', ro: '〜ふん/ぷん', meaning: '〜分' },
+          { jp: '今', ro: 'いま', meaning: '現在' },
+          { jp: '今日', ro: 'きょう', meaning: '今天' },
+          { jp: '明日', ro: 'あした', meaning: '明天' },
+          { jp: '昨日', ro: 'きのう', meaning: '昨天' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: '基礎單字①：人・身體・家族',
+    subtitle: '人稱代名詞・家族稱謂・身體部位',
+    desc: '學習描述自己與他人的必備單字，包含人稱代名詞、家族成員與身體部位。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '人稱代名詞',
+        items: [
+          { jp: '私', ro: 'わたし', meaning: '我' },
+          { jp: 'あなた', ro: 'anata', meaning: '你' },
+          { jp: '彼', ro: 'かれ', meaning: '他' },
+          { jp: '彼女', ro: 'かのじょ', meaning: '她' },
+          { jp: '私たち', ro: 'わたしたち', meaning: '我們' },
+          { jp: 'みんな', ro: 'minna', meaning: '大家' },
+          { jp: '人', ro: 'ひと', meaning: '人' },
+          { jp: '友達', ro: 'ともだち', meaning: '朋友' },
+          { jp: '先生', ro: 'せんせい', meaning: '老師' },
+          { jp: '学生', ro: 'がくせい', meaning: '學生' },
+        ]
+      },
+      {
+        label: '家族',
+        items: [
+          { jp: '父', ro: 'ちち', meaning: '我的父親' },
+          { jp: 'お父さん', ro: 'おとうさん', meaning: '您的父親/爸爸' },
+          { jp: '母', ro: 'はは', meaning: '我的母親' },
+          { jp: 'お母さん', ro: 'おかあさん', meaning: '您的母親/媽媽' },
+          { jp: '兄', ro: 'あに', meaning: '我的哥哥' },
+          { jp: '姉', ro: 'あね', meaning: '我的姊姊' },
+          { jp: '弟', ro: 'おとうと', meaning: '弟弟' },
+          { jp: '妹', ro: 'いもうと', meaning: '妹妹' },
+          { jp: '家族', ro: 'かぞく', meaning: '家人' },
+        ]
+      },
+      {
+        label: '身體部位',
+        items: [
+          { jp: '頭', ro: 'あたま', meaning: '頭' },
+          { jp: '目', ro: 'め', meaning: '眼睛' },
+          { jp: '耳', ro: 'みみ', meaning: '耳朵' },
+          { jp: '鼻', ro: 'はな', meaning: '鼻子' },
+          { jp: '口', ro: 'くち', meaning: '嘴巴' },
+          { jp: '手', ro: 'て', meaning: '手' },
+          { jp: '足', ro: 'あし', meaning: '腳/腿' },
+          { jp: '体', ro: 'からだ', meaning: '身體' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: '基礎單字②：場所・物品・顏色',
+    subtitle: '生活場所・常用物品・顏色',
+    desc: '學習日常生活最常用的地點、物品與顏色單字，為第二階段文法打好基礎。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '場所',
+        items: [
+          { jp: '学校', ro: 'がっこう', meaning: '學校' },
+          { jp: '家', ro: 'いえ/うち', meaning: '家' },
+          { jp: '駅', ro: 'えき', meaning: '車站' },
+          { jp: '店', ro: 'みせ', meaning: '店' },
+          { jp: '病院', ro: 'びょういん', meaning: '醫院' },
+          { jp: '公園', ro: 'こうえん', meaning: '公園' },
+          { jp: '会社', ro: 'かいしゃ', meaning: '公司' },
+          { jp: '図書館', ro: 'としょかん', meaning: '圖書館' },
+          { jp: 'トイレ', ro: 'toire', meaning: '廁所' },
+          { jp: 'レストラン', ro: 'resutoran', meaning: '餐廳' },
+        ]
+      },
+      {
+        label: '物品',
+        items: [
+          { jp: '本', ro: 'ほん', meaning: '書' },
+          { jp: '鉛筆', ro: 'えんぴつ', meaning: '鉛筆' },
+          { jp: 'ペン', ro: 'pen', meaning: '原子筆' },
+          { jp: 'ノート', ro: 'nōto', meaning: '筆記本' },
+          { jp: 'かばん', ro: 'kaban', meaning: '包包' },
+          { jp: '時計', ro: 'とけい', meaning: '時鐘/手錶' },
+          { jp: '電話', ro: 'でんわ', meaning: '電話' },
+          { jp: '車', ro: 'くるま', meaning: '車子' },
+          { jp: '電車', ro: 'でんしゃ', meaning: '電車' },
+          { jp: '自転車', ro: 'じてんしゃ', meaning: '腳踏車' },
+        ]
+      },
+      {
+        label: '顏色',
+        items: [
+          { jp: '赤', ro: 'あか', meaning: '紅色' },
+          { jp: '青', ro: 'あお', meaning: '藍/青色' },
+          { jp: '黄色', ro: 'きいろ', meaning: '黃色' },
+          { jp: '緑', ro: 'みどり', meaning: '綠色' },
+          { jp: '白', ro: 'しろ', meaning: '白色' },
+          { jp: '黒', ro: 'くろ', meaning: '黑色' },
+          { jp: 'ピンク', ro: 'pinku', meaning: '粉紅色' },
+          { jp: '茶色', ro: 'ちゃいろ', meaning: '咖啡色' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 9,
+    title: '基礎單字③：動作・感覺・形容',
+    subtitle: '日常動詞・形容詞初步',
+    desc: '學習日常生活最常用的動詞與形容詞，為第二階段文法活用做準備。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '日常動詞',
+        items: [
+          { jp: '食べる', ro: 'たべる', meaning: '吃' },
+          { jp: '飲む', ro: 'のむ', meaning: '喝' },
+          { jp: '行く', ro: 'いく', meaning: '去' },
+          { jp: '来る', ro: 'くる', meaning: '來' },
+          { jp: '見る', ro: 'みる', meaning: '看' },
+          { jp: '聞く', ro: 'きく', meaning: '聽/問' },
+          { jp: '話す', ro: 'はなす', meaning: '說話' },
+          { jp: '書く', ro: 'かく', meaning: '寫' },
+          { jp: '読む', ro: 'よむ', meaning: '讀' },
+          { jp: '買う', ro: 'かう', meaning: '買' },
+          { jp: '寝る', ro: 'ねる', meaning: '睡覺' },
+          { jp: '起きる', ro: 'おきる', meaning: '起床' },
+          { jp: 'する', ro: 'suru', meaning: '做' },
+          { jp: '勉強する', ro: 'べんきょうする', meaning: '讀書' },
+        ]
+      },
+      {
+        label: 'い形容詞',
+        items: [
+          { jp: '大きい', ro: 'おおきい', meaning: '大的' },
+          { jp: '小さい', ro: 'ちいさい', meaning: '小的' },
+          { jp: '高い', ro: 'たかい', meaning: '高的/貴的' },
+          { jp: '安い', ro: 'やすい', meaning: '便宜的' },
+          { jp: '新しい', ro: 'あたらしい', meaning: '新的' },
+          { jp: '古い', ro: 'ふるい', meaning: '舊的' },
+          { jp: 'いい/よい', ro: 'ii/yoi', meaning: '好的' },
+          { jp: '暑い', ro: 'あつい', meaning: '熱的（天氣）' },
+          { jp: '寒い', ro: 'さむい', meaning: '冷的（天氣）' },
+          { jp: '楽しい', ro: 'たのしい', meaning: '開心的' },
+          { jp: '難しい', ro: 'むずかしい', meaning: '難的' },
+        ]
+      },
+      {
+        label: 'な形容詞（預習）',
+        items: [
+          { jp: '好き', ro: 'すき', meaning: '喜歡的' },
+          { jp: '嫌い', ro: 'きらい', meaning: '討厭的' },
+          { jp: '上手', ro: 'じょうず', meaning: '擅長的' },
+          { jp: '下手', ro: 'へた', meaning: '不擅長的' },
+          { jp: '元気', ro: 'げんき', meaning: '有精神的' },
+          { jp: '静か', ro: 'しずか', meaning: '安靜的' },
+          { jp: 'きれい', ro: 'kirei', meaning: '美麗的/乾淨的' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 10,
+    title: '第一階段總複習',
+    subtitle: '聽寫・單字卡・綜合測驗',
+    desc: '複習第1〜9堂所有內容：平片假名46字、特殊音節、基礎單字200＋詞。挑戰綜合測驗！',
+    phase: 1,
+    type: 'review',
+    groups: []
+  },
+
+  // ── PHASE 2：N5 文法與句型 ──────────────────────────────
+  {
+    id: 11, phase: 2,
+    title: '助詞①：は・が・を',
+    subtitle: '主題・主語・受詞',
+    desc: '日文三個最基本的助詞，決定句子的焦點與動作對象。',
+    type: 'grammar',
+    items: [
+      { front: '〜は（主題）', back: '…是/至於…', meaning: '標記句子的話題（主題）', example: 'わたしは学生です。', translation: '我是學生。' },
+      { front: '〜が（主語）', back: '…（做）', meaning: '強調主語本身，或強調新資訊', example: '誰が来ましたか。山田さんが来ました。', translation: '誰來了？山田先生來了。' },
+      { front: '〜を（受詞）', back: '（把）…', meaning: '標記動作的直接受詞', example: 'コーヒーを飲みます。', translation: '喝咖啡。' },
+      { front: 'は vs が', back: '話題 vs 焦點', meaning: 'は=舊資訊/對比；が=新資訊/強調', example: '猫は魚を食べる。猫が魚を食べる！', translation: '貓（話題）吃魚。（是）貓吃魚！' },
+    ],
+    notes: 'は 標記「說的是誰/什麼」，が 強調「是誰做的」。一般陳述用 は，問答或強調用 が。'
+  },
+  {
+    id: 12, phase: 2,
+    title: '助詞②：に・で・へ',
+    subtitle: '時間・地點・方向',
+    desc: '表示時間、存在地點、動作場所與移動方向的三個助詞。',
+    type: 'grammar',
+    items: [
+      { front: '〜に（時間）', back: '在…（時間）', meaning: '標記具體時間點', example: '三時に会議があります。', translation: '三點有會議。' },
+      { front: '〜に（存在・目的地）', back: '在…/去…（目標）', meaning: '存在的地方（います/あります）或移動目標', example: '学校に行きます。', translation: '去學校。' },
+      { front: '〜で（動作場所）', back: '在…（做某事）', meaning: '動作發生的場所', example: '図書館で勉強します。', translation: '在圖書館讀書。' },
+      { front: '〜へ（方向）', back: '往…（方向）', meaning: '移動的方向（可與に互換，但強調方向）', example: '東京へ行きます。', translation: '往東京去。' },
+    ],
+    notes: 'に vs で：「学校にいる」（人在學校，存在）vs「学校で勉強する」（在學校念書，動作場所）。'
+  },
+  {
+    id: 13, phase: 2,
+    title: '助詞③：と・も・の・から・まで',
+    subtitle: '並列・範圍・所屬',
+    desc: 'N5 其餘常用助詞，完成助詞系統的基礎。',
+    type: 'grammar',
+    items: [
+      { front: '〜と（和）', back: '和…（一起）/ …和…', meaning: '並列名詞，或「和某人一起」', example: '友達と映画を見ます。', translation: '和朋友一起看電影。' },
+      { front: '〜も（也）', back: '也…', meaning: '表示相同情況也適用', example: '私も学生です。', translation: '我也是學生。' },
+      { front: '〜の（所屬）', back: '…的…', meaning: '表示所屬、說明、修飾', example: '日本語の本です。', translation: '日文書。' },
+      { front: '〜から〜まで', back: '從…到…', meaning: '表示起點（から）和終點（まで）', example: '九時から五時まで働きます。', translation: '從九點工作到五點。' },
+    ],
+    notes: 'から/まで 可用於時間、地點。「東京から大阪まで」（地點）、「月曜日から金曜日まで」（時間）。'
+  },
+  {
+    id: 14, phase: 2,
+    title: 'です・ます 禮貌形',
+    subtitle: '名詞/形容詞/動詞的禮貌說法',
+    desc: '日語的禮貌體系統，日常交流最常用。',
+    type: 'grammar',
+    items: [
+      { front: '名詞 + です', back: '是…', meaning: '名詞述語禮貌形', example: 'これはペンです。', translation: '這是筆。' },
+      { front: '動詞 + ます', back: '做…（禮貌）', meaning: '動詞禮貌現在形', example: '毎日日本語を勉強します。', translation: '每天學日文。' },
+      { front: '〜ません', back: '不做…', meaning: '動詞禮貌否定', example: 'お酒を飲みません。', translation: '不喝酒。' },
+      { front: '〜ますか', back: '要/會做…嗎？', meaning: '動詞禮貌疑問', example: '日本語を話しますか。', translation: '會說日文嗎？' },
+    ],
+    notes: 'ます形活用：飲む→飲み + ます；食べる→食べ + ます；する→します；来る→きます。'
+  },
+  {
+    id: 15, phase: 2,
+    title: '過去形：〜ました・〜でした',
+    subtitle: '動詞・名詞的過去式',
+    desc: '表達過去發生的事，N5 必學時態。',
+    type: 'grammar',
+    items: [
+      { front: '〜ました', back: '做了…', meaning: '動詞禮貌過去肯定', example: '昨日、映画を見ました。', translation: '昨天看了電影。' },
+      { front: '〜ませんでした', back: '沒做…', meaning: '動詞禮貌過去否定', example: '朝ごはんを食べませんでした。', translation: '沒有吃早餐。' },
+      { front: '〜でした', back: '曾是…', meaning: '名詞/な形容詞過去肯定', example: '子供の頃、元気でした。', translation: '小時候很有精神。' },
+      { front: '〜じゃなかったです', back: '以前不是…', meaning: '名詞/な形容詞過去否定', example: '昨日は暇じゃなかったです。', translation: '昨天沒有空。' },
+    ],
+    notes: '疑問句：「〜ましたか？」→「はい、〜ました」或「いいえ、〜ませんでした」。'
+  },
+  {
+    id: 16, phase: 2,
+    title: 'て形①：〜てください・〜ています',
+    subtitle: '請求・進行・結果狀態',
+    desc: 'て形是日文最重要的活用形，各種句型的基礎。',
+    type: 'grammar',
+    items: [
+      { front: 'て形活用（1類）', back: 'く→いて、ぐ→いで、す→して…', meaning: '1類動詞て形變化', example: '書く→書いて　飲む→飲んで　話す→話して', translation: '寫→請寫　喝→請喝　說→請說' },
+      { front: 'て形活用（2・3類）', back: '2類：〜て　3類：して/きて', meaning: '2類去る加て；3類する→して', example: '食べる→食べて　する→して　来る→きて', translation: '吃→請吃　做→請做　來→請來' },
+      { front: '〜てください', back: '請做…', meaning: '禮貌的請求或指示', example: 'ここに名前を書いてください。', translation: '請在這裡寫名字。' },
+      { front: '〜ています', back: '正在做…/…著', meaning: '動作進行中，或結果狀態持續', example: '今、勉強しています。', translation: '現在正在讀書。' },
+    ],
+    notes: '1類て形規則：く→いて、ぐ→いで、ぬむぶ→んで、る/つ/う→って、す→して。行く 是例外→行って。'
+  },
+  {
+    id: 17, phase: 2,
+    title: 'い形容詞',
+    subtitle: '語尾為い・活用方式',
+    desc: 'い形容詞的現在/過去/肯定/否定活用，是形容詞的重要基礎。',
+    type: 'grammar',
+    items: [
+      { front: '現在肯定', back: '〜い + です', meaning: 'い形容詞禮貌現在形', example: 'この映画は面白いです。', translation: '這部電影很有趣。' },
+      { front: '現在否定', back: '〜くない(です)', meaning: '去い加くない', example: '今日は寒くないです。', translation: '今天不冷。' },
+      { front: '過去肯定', back: '〜かった(です)', meaning: '去い加かった', example: '昨日は楽しかったです。', translation: '昨天很愉快。' },
+      { front: '過去否定', back: '〜くなかった(です)', meaning: '去い加くなかった', example: '試験は難しくなかったです。', translation: '考試沒有很難。' },
+    ],
+    notes: '注意：いい（好）→ よい（文語）；否定：よくない；過去：よかった；過去否定：よくなかった。'
+  },
+  {
+    id: 18, phase: 2,
+    title: 'な形容詞',
+    subtitle: '語尾用な連接名詞',
+    desc: 'な形容詞的活用和い形容詞不同，要特別留意。',
+    type: 'grammar',
+    items: [
+      { front: '現在肯定', back: '〜です / 〜な + 名詞', meaning: 'な形容詞禮貌現在形', example: '彼女はきれいです。きれいな人です。', translation: '她很漂亮。是個漂亮的人。' },
+      { front: '現在否定', back: '〜じゃない(です)', meaning: 'な形容詞否定', example: 'この部屋は静かじゃないです。', translation: '這個房間不安靜。' },
+      { front: '過去肯定', back: '〜でした', meaning: 'な形容詞過去', example: '子供の頃、元気でした。', translation: '小時候很有精神。' },
+      { front: '常用な形容詞', back: '好き・嫌い・上手・下手・有名', meaning: 'N5 必學な形容詞', example: '日本語が好きです。料理が上手ですね。', translation: '喜歡日文。料理很厲害呢。' },
+    ],
+    notes: 'な vs い：「きれいな花」（な形容詞）、「赤い花」（い形容詞）。形容詞後接名詞時，な形容詞加な，い形容詞不變。'
+  },
+  {
+    id: 19, phase: 2,
+    title: 'こそあど：指示詞',
+    subtitle: 'これ・それ・あれ・どれ',
+    desc: '日文指示詞系統，依距離分こ・そ・あ・ど四組。',
+    type: 'grammar',
+    items: [
+      { front: 'こ系（近我）', back: 'これ・ここ・こんな・こちら', meaning: '說話者身邊的事物', example: 'これは私のかばんです。', translation: '這是我的包包。' },
+      { front: 'そ系（近對方）', back: 'それ・そこ・そんな・そちら', meaning: '聽話者身邊，或前文提及的事物', example: 'それは何ですか。', translation: '那（你旁邊的）是什麼？' },
+      { front: 'あ系（兩者皆遠）', back: 'あれ・あそこ・あんな・あちら', meaning: '說話者和聽話者都遠的事物', example: 'あれはどこの山ですか。', translation: '那邊那座山是哪裡的山？' },
+      { front: 'ど系（疑問）', back: 'どれ・どこ・どんな・どちら', meaning: '疑問指示詞（哪個/哪裡）', example: 'どれがあなたのですか。', translation: '哪個是你的？' },
+    ],
+    notes: 'こ＝說話者近；そ＝聽話者近（或前文提及）；あ＝雙方皆遠；ど＝疑問。'
+  },
+  {
+    id: 20, phase: 2,
+    title: '存在表達：〜があります・〜がいます',
+    subtitle: '物品・植物 vs 人・動物',
+    desc: '日文用兩個動詞區分「有」的對象是有生命還是無生命。',
+    type: 'grammar',
+    items: [
+      { front: 'あります（存在・無生命）', back: '有…/在…（物品）', meaning: '無生命的物品、植物等存在', example: '机の上に本があります。', translation: '桌上有書。' },
+      { front: 'います（存在・有生命）', back: '有…/在…（人・動物）', meaning: '人或動物的存在', example: '公園に子供がいます。', translation: '公園裡有小孩。' },
+      { front: '〜に〜があります/います', back: '在…有…（地點在前）', meaning: '說明某地點有某東西', example: '駅の近くにコンビニがあります。', translation: '車站附近有便利商店。' },
+      { front: '〜は〜にあります/います', back: '…在…（事物在前）', meaning: '說明某東西在某地點', example: '猫はソファの上にいます。', translation: '貓在沙發上。' },
+    ],
+    notes: '位置詞：上（うえ）・下（した）・右（みぎ）・左（ひだり）・前（まえ）・後ろ（うしろ）・中（なか）・隣（となり）。'
+  },
+  {
+    id: 21, phase: 2,
+    title: '數量詞・助數詞',
+    subtitle: '個・枚・本・杯…',
+    desc: '日文數東西要加助數詞，依形狀和種類不同而變。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '基本助數詞',
+        items: [
+          { jp: '〜個（こ）', ro: '-ko', meaning: '圓形・小物 個數' },
+          { jp: '〜枚（まい）', ro: '-mai', meaning: '薄片狀 張/件' },
+          { jp: '〜本（ほん）', ro: '-hon', meaning: '細長物 支/瓶/本' },
+          { jp: '〜冊（さつ）', ro: '-satsu', meaning: '書本 本/冊' },
+          { jp: '〜杯（はい）', ro: '-hai', meaning: '杯子/碗 杯/碗' },
+          { jp: '〜台（だい）', ro: '-dai', meaning: '機器車輛 台/輛' },
+          { jp: '〜匹（ひき）', ro: '-hiki', meaning: '小動物 隻' },
+          { jp: '〜頭（とう）', ro: '-tou', meaning: '大動物 頭' },
+        ]
+      },
+      {
+        label: '數字 1〜10 搭配',
+        items: [
+          { jp: '一個・二個・三個', ro: 'ひとつ/ふたつ（和語）', meaning: '一個・兩個・三個' },
+          { jp: '一本・二本・三本', ro: 'いっぽん・にほん・さんぼん', meaning: '一支・兩支・三支（注意音變）' },
+          { jp: '一枚・二枚・三枚', ro: 'いちまい・にまい・さんまい', meaning: '一張・兩張・三張' },
+          { jp: '何個？何枚？何本？', ro: 'なんこ/なんまい/なんぼん', meaning: '問數量時用 何（なん）' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 22, phase: 2,
+    title: '〜たい・〜たくない',
+    subtitle: '願望・不想要',
+    desc: '表達自己的願望與不想做的事。',
+    type: 'grammar',
+    items: [
+      { front: '〜たいです', back: '想要（做）…', meaning: '動詞ます形去ます加たい', example: '日本へ行きたいです。', translation: '想去日本。' },
+      { front: '〜たくないです', back: '不想（做）…', meaning: 'たい 的否定形', example: '今日は勉強したくないです。', translation: '今天不想讀書。' },
+      { front: '〜が欲しい', back: '想要（東西）', meaning: '想要某樣物品（名詞）', example: '新しいスマホが欲しいです。', translation: '想要新的智慧型手機。' },
+      { front: '注意：たい 是第三人稱', back: 'たがっている', meaning: '第三人稱用 〜たがっています', example: '彼は休みたがっています。', translation: '他（看起來）想休息。' },
+    ],
+    notes: 'たい 是い形容詞，所以：たい→たくない（否定）、たかった（過去）、たくなかった（過去否定）。'
+  },
+  {
+    id: 23, phase: 2,
+    title: '〜から・〜ので（理由）・〜が（逆接）',
+    subtitle: '因果連接詞',
+    desc: '表達原因理由與轉折的連接句型。',
+    type: 'grammar',
+    items: [
+      { front: '〜から（理由）', back: '因為…', meaning: '主觀理由，語氣直接', example: '眠いから、早く寝ます。', translation: '因為想睡，所以早點睡。' },
+      { front: '〜ので（理由）', back: '因為…（客觀）', meaning: '客觀理由，語氣委婉禮貌', example: '熱があるので、会社を休みます。', translation: '因為發燒，所以請假不上班。' },
+      { front: '〜が（逆接）', back: '…但是…', meaning: '前後內容相反或轉折', example: '日本語は好きですが、難しいです。', translation: '雖然喜歡日文，但很難。' },
+      { front: '〜けど（口語逆接）', back: '…不過…', meaning: 'が 的口語說法', example: '行きたいけど、お金がない。', translation: '想去但沒錢。' },
+    ],
+    notes: 'から 語氣較強直；ので 較禮貌，正式場合多用 ので。'
+  },
+  {
+    id: 24, phase: 2,
+    title: '比較：〜より・〜のほうが',
+    subtitle: '比較兩者的差異',
+    desc: '表達「A 比 B 更…」或「A 和 B 哪個比較好？」。',
+    type: 'grammar',
+    items: [
+      { front: 'A は B より 〜', back: 'A 比 B 更…', meaning: 'より 表示比較基準', example: '東京は大阪より大きいです。', translation: '東京比大阪大。' },
+      { front: 'A のほうが 〜', back: 'A 比較…', meaning: '強調比較結果在 A', example: 'バスより電車のほうが速いです。', translation: '電車比公車快。' },
+      { front: 'どちらが 〜ですか', back: '哪個比較…？', meaning: '二選一的比較疑問', example: 'AとBとどちらが好きですか。', translation: 'A 和 B 哪個比較喜歡？' },
+      { front: '〜の中で 〜が一番', back: '在…中…最…', meaning: '最高級比較', example: 'クラスの中で誰が一番背が高いですか。', translation: '班上誰最高？' },
+    ],
+    notes: '注意語序：A は B より 〜（A 是主題，B 是比較對象）。「より」後通常不重複形容詞。'
+  },
+  {
+    id: 25, phase: 2,
+    title: '〜てもいい・〜てはいけない',
+    subtitle: '許可與禁止',
+    desc: '詢問或表示許可，以及表達禁止的句型。',
+    type: 'grammar',
+    items: [
+      { front: '〜てもいいですか', back: '可以…嗎？', meaning: '詢問是否被允許做某事', example: 'ここで写真を撮ってもいいですか。', translation: '可以在這裡拍照嗎？' },
+      { front: '〜てもいいです', back: '可以…', meaning: '給予許可', example: '使ってもいいです。', translation: '可以使用。' },
+      { front: '〜てはいけません', back: '不可以…', meaning: '表達禁止', example: 'ここでタバコを吸ってはいけません。', translation: '這裡不可以吸菸。' },
+      { front: '〜なければなりません', back: '必須…', meaning: '表達義務（N5 範圍）', example: '宿題をしなければなりません。', translation: '必須做作業。' },
+    ],
+    notes: 'てもいい：許可 ｜ てはいけない：禁止 ｜ なければならない：義務（必須）。三組句型是一組對照組。'
+  },
+  {
+    id: 26, phase: 2,
+    title: '動詞て形②：〜てから・〜てみる',
+    subtitle: '順序・嘗試',
+    desc: '以て形為基礎，表達動作順序和嘗試的句型。',
+    type: 'grammar',
+    items: [
+      { front: '〜てから', back: '做完…之後', meaning: '前一動作完成後再做後一動作', example: '手を洗ってから、食べます。', translation: '洗完手再吃。' },
+      { front: '〜てみます', back: '試著做…', meaning: '嘗試性地做某事', example: '日本料理を作ってみます。', translation: '試著做做看日本料理。' },
+      { front: '〜ないでください', back: '請不要…', meaning: '禁止或請求對方不要做', example: 'ここで写真を撮らないでください。', translation: '請不要在這裡拍照。' },
+      { front: '〜てあげる/もらう/くれる', back: '給・收・給我（入門）', meaning: '授受動詞初步（N5 範圍）', example: '友達に教えてもらいました。', translation: '請朋友教了我。' },
+    ],
+    notes: 'てから vs た後で（N4）：てから 強調順序，N5 階段先掌握てから即可。'
+  },
+  {
+    id: 27, phase: 2,
+    title: '數量與頻率',
+    subtitle: '毎日・よく・たまに・いつも',
+    desc: '表達動作發生的頻率，以及時間範圍的表達方式。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '頻率副詞',
+        items: [
+          { jp: 'いつも', ro: 'itsumo', meaning: '總是・一直' },
+          { jp: 'よく', ro: 'yoku', meaning: '常常・經常' },
+          { jp: 'たいてい', ro: 'taitei', meaning: '大多數時候' },
+          { jp: 'ときどき', ro: 'tokidoki', meaning: '有時候' },
+          { jp: 'たまに', ro: 'tama ni', meaning: '偶爾' },
+          { jp: 'あまり〜ない', ro: 'amari~nai', meaning: '不太…（後接否定）' },
+          { jp: 'めったに〜ない', ro: 'metta ni~nai', meaning: '幾乎不…' },
+          { jp: 'ぜんぜん〜ない', ro: 'zenzen~nai', meaning: '完全不…' },
+        ]
+      },
+      {
+        label: '時間表達',
+        items: [
+          { jp: '毎日（まいにち）', ro: 'mainichi', meaning: '每天' },
+          { jp: '毎週（まいしゅう）', ro: 'maishuu', meaning: '每週' },
+          { jp: '毎月（まいつき）', ro: 'maitsuki', meaning: '每個月' },
+          { jp: '今日・明日・昨日', ro: 'kyou/ashita/kinou', meaning: '今天・明天・昨天' },
+          { jp: '今週・来週・先週', ro: 'konshuu/raishuu/senshuu', meaning: '本週・下週・上週' },
+          { jp: '今月・来月・先月', ro: 'kongetsu/raigetsu/sengetsu', meaning: '本月・下月・上月' },
+          { jp: '今年・来年・去年', ro: 'kotoshi/rainen/kyonen', meaning: '今年・明年・去年' },
+          { jp: '〜前に・〜後で', ro: '~mae ni / ~ato de', meaning: '…之前・…之後' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 28, phase: 2,
+    title: 'N5 必學漢字①：動詞・場所',
+    subtitle: '行・来・見・食・飲・学・校・店',
+    desc: 'N5 測驗中高頻出現的漢字，結合常用動詞一起記。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '動詞漢字',
+        items: [
+          { jp: '行く（いく）', ro: 'iku', meaning: '去' },
+          { jp: '来る（くる）', ro: 'kuru', meaning: '來' },
+          { jp: '帰る（かえる）', ro: 'kaeru', meaning: '回去' },
+          { jp: '見る（みる）', ro: 'miru', meaning: '看' },
+          { jp: '聞く（きく）', ro: 'kiku', meaning: '聽・問' },
+          { jp: '話す（はなす）', ro: 'hanasu', meaning: '說話' },
+          { jp: '食べる（たべる）', ro: 'taberu', meaning: '吃' },
+          { jp: '飲む（のむ）', ro: 'nomu', meaning: '喝' },
+        ]
+      },
+      {
+        label: '場所漢字',
+        items: [
+          { jp: '学校（がっこう）', ro: 'gakkou', meaning: '學校' },
+          { jp: '会社（かいしゃ）', ro: 'kaisha', meaning: '公司' },
+          { jp: '病院（びょういん）', ro: 'byouin', meaning: '醫院' },
+          { jp: '図書館（としょかん）', ro: 'toshokan', meaning: '圖書館' },
+          { jp: '駅（えき）', ro: 'eki', meaning: '車站' },
+          { jp: '店（みせ）', ro: 'mise', meaning: '店家' },
+          { jp: '家（いえ）', ro: 'ie', meaning: '家' },
+          { jp: '部屋（へや）', ro: 'heya', meaning: '房間' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 29, phase: 2,
+    title: 'N5 必學漢字②：人・時間・自然',
+    subtitle: '人・年・月・日・山・川・空',
+    desc: 'N5 漢字第二組，時間與自然相關詞彙。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '人與關係',
+        items: [
+          { jp: '人（ひと）', ro: 'hito', meaning: '人' },
+          { jp: '男（おとこ）', ro: 'otoko', meaning: '男性' },
+          { jp: '女（おんな）', ro: 'onna', meaning: '女性' },
+          { jp: '子供（こども）', ro: 'kodomo', meaning: '小孩' },
+          { jp: '友達（ともだち）', ro: 'tomodachi', meaning: '朋友' },
+          { jp: '先生（せんせい）', ro: 'sensei', meaning: '老師' },
+          { jp: '学生（がくせい）', ro: 'gakusei', meaning: '學生' },
+          { jp: '家族（かぞく）', ro: 'kazoku', meaning: '家族・家人' },
+        ]
+      },
+      {
+        label: '時間與自然',
+        items: [
+          { jp: '年（ねん）', ro: 'nen', meaning: '年' },
+          { jp: '月（つき）', ro: 'tsuki', meaning: '月・月亮' },
+          { jp: '日（ひ）', ro: 'hi', meaning: '日・天' },
+          { jp: '山（やま）', ro: 'yama', meaning: '山' },
+          { jp: '川（かわ）', ro: 'kawa', meaning: '河川' },
+          { jp: '空（そら）', ro: 'sora', meaning: '天空' },
+          { jp: '雨（あめ）', ro: 'ame', meaning: '雨' },
+          { jp: '花（はな）', ro: 'hana', meaning: '花' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 30, phase: 2,
+    title: '第二階段總複習',
+    subtitle: 'N5 文法・助詞・漢字綜合測驗',
+    desc: '複習第 11〜29 堂所有文法句型、助詞用法、漢字與單字。',
+    phase: 2,
+    type: 'review',
+    groups: []
+  },
+
+  // ── PHASE 3：情境應用 + 模擬考 ─────────────────────────
+  {
+    id: 31, phase: 3,
+    title: '情境①：自我介紹',
+    subtitle: '名前・出身・職業・趣味',
+    desc: '學習日文自我介紹的完整句型，從名字到興趣全面覆蓋。',
+    type: 'grammar',
+    items: [
+      { front: '名前の自己紹介', back: '〜と申します / 〜です', meaning: '介紹自己名字', example: 'はじめまして。田中と申します。よろしくお願いします。', translation: '初次見面。我叫田中。請多關照。' },
+      { front: '出身地', back: '〜から来ました / 〜出身です', meaning: '介紹來自哪裡', example: '台湾から来ました。台北出身です。', translation: '我從台灣來。出生在台北。' },
+      { front: '職業・身分', back: '〜をしています / 〜の学生です', meaning: '介紹職業或身分', example: '大学で日本語を勉強しています。', translation: '在大學讀日文。' },
+      { front: '趣味', back: '趣味は〜です / 〜が好きです', meaning: '介紹興趣愛好', example: '趣味は料理と映画鑑賞です。よろしくお願いします。', translation: '興趣是做菜和看電影。請多關照。' },
+    ],
+    notes: 'はじめまして 用於初次見面；よろしくお願いします 是萬用結尾語。'
+  },
+  {
+    id: 32, phase: 3,
+    title: '情境②：購物・點餐',
+    subtitle: 'いくら・〜をください・〜をひとつ',
+    desc: '購物和餐廳點餐所需的基本表達。',
+    type: 'grammar',
+    items: [
+      { front: '値段を聞く', back: 'これはいくらですか', meaning: '詢問價格', example: 'すみません、これはいくらですか。', translation: '不好意思，這個多少錢？' },
+      { front: '注文する', back: '〜をひとつ/ふたつください', meaning: '點餐・購物', example: 'コーヒーをふたつください。', translation: '請給我兩杯咖啡。' },
+      { front: '試著・確認', back: 'ちょっと高いですね / 安いですね', meaning: '對價格評價', example: 'ちょっと高いですね。もう少し安いものはありますか。', translation: '稍微貴了一點。有再便宜一點的嗎？' },
+      { front: 'お会計', back: 'お会計をお願いします', meaning: '結帳', example: 'すみません、お会計をお願いします。カードで払えますか。', translation: '不好意思，結帳。可以刷卡嗎？' },
+    ],
+    notes: 'ください 用於請求物品；〜をお願いします 比 ください 更禮貌。'
+  },
+  {
+    id: 33, phase: 3,
+    title: '情境③：交通・問路',
+    subtitle: 'どこ・どうやって・〜まで',
+    desc: '詢問地點、交通方式與路徑的實用句型。',
+    type: 'grammar',
+    items: [
+      { front: '場所を聞く', back: '〜はどこですか', meaning: '詢問地點', example: 'すみません、駅はどこですか。', translation: '不好意思，車站在哪裡？' },
+      { front: '行き方を聞く', back: '〜へはどうやって行きますか', meaning: '詢問前往方式', example: '東京駅へはどうやって行きますか。', translation: '怎麼去東京車站？' },
+      { front: '交通手段', back: '〜で行きます（バス・電車・歩いて）', meaning: '說明交通方式', example: '地下鉄で三駅です。歩いて五分です。', translation: '搭地鐵三站。走路五分鐘。' },
+      { front: '道案内', back: '真っ直ぐ行って、右に曲がってください', meaning: '指引方向', example: 'この道を真っ直ぐ行って、信号で左に曲がってください。', translation: '沿這條路直走，在紅綠燈左轉。' },
+    ],
+    notes: '交通手段用で：バスで（搭公車）、電車で（搭電車）、歩いて（走路，用て形）。'
+  },
+  {
+    id: 34, phase: 3,
+    title: '情境④：天氣・日常對話',
+    subtitle: '今日の天気・体の調子',
+    desc: '天氣相關詞彙，以及問候身體狀況的日常對話。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '天氣詞彙',
+        items: [
+          { jp: '晴れ（はれ）', ro: 'hare', meaning: '晴天' },
+          { jp: '曇り（くもり）', ro: 'kumori', meaning: '陰天' },
+          { jp: '雨（あめ）', ro: 'ame', meaning: '下雨' },
+          { jp: '雪（ゆき）', ro: 'yuki', meaning: '下雪' },
+          { jp: '暑い（あつい）', ro: 'atsui', meaning: '熱' },
+          { jp: '寒い（さむい）', ro: 'samui', meaning: '冷' },
+          { jp: '涼しい（すずしい）', ro: 'suzushii', meaning: '涼爽' },
+          { jp: '暖かい（あたたかい）', ro: 'atatakai', meaning: '溫暖' },
+        ]
+      },
+      {
+        label: '身體狀況',
+        items: [
+          { jp: '元気（げんき）', ro: 'genki', meaning: '有精神・健康' },
+          { jp: '疲れた（つかれた）', ro: 'tsukareta', meaning: '累了' },
+          { jp: '眠い（ねむい）', ro: 'nemui', meaning: '想睡' },
+          { jp: '痛い（いたい）', ro: 'itai', meaning: '痛' },
+          { jp: '熱がある（ねつがある）', ro: 'netsu ga aru', meaning: '發燒' },
+          { jp: '大丈夫（だいじょうぶ）', ro: 'daijoubu', meaning: '沒問題・還好' },
+          { jp: '気分が悪い（きぶんがわるい）', ro: 'kibun ga warui', meaning: '覺得不舒服' },
+          { jp: '休む（やすむ）', ro: 'yasumu', meaning: '休息・請假' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 35, phase: 3,
+    title: '情境⑤：電話・預約',
+    subtitle: 'もしもし・〜したいのですが',
+    desc: '電話對話與預約的常用句型。',
+    type: 'grammar',
+    items: [
+      { front: '電話をかける', back: 'もしもし、〜ですが…', meaning: '打電話的開頭語', example: 'もしもし、田中と申しますが、山田さんはいらっしゃいますか。', translation: '喂，我是田中，請問山田先生在嗎？' },
+      { front: '予約をする', back: '〜したいのですが', meaning: '想做某事的禮貌說法（預約）', example: '明日の夕方、テーブルを予約したいのですが。', translation: '我想預約明天傍晚的位子。' },
+      { front: '確認する', back: '〜でよろしいですか', meaning: '確認細節', example: '二名様で、七時でよろしいですか。', translation: '兩位，七點，這樣可以嗎？' },
+      { front: '電話を終える', back: 'ありがとうございます。では、よろしくお願いします', meaning: '禮貌地結束電話', example: 'お待ちしております。', translation: '（我們）恭候您的光臨。' },
+    ],
+    notes: 'もしもし 是電話用語；〜したいのですが 語氣委婉，用「が」讓對方來補完後半句。'
+  },
+  {
+    id: 36, phase: 3,
+    title: '情境⑥：學校・興趣',
+    subtitle: '授業・クラブ・週末の過ごし方',
+    desc: '描述學校生活與興趣愛好的表達方式。',
+    type: 'vocab',
+    groups: [
+      {
+        label: '學校生活',
+        items: [
+          { jp: '授業（じゅぎょう）', ro: 'jugyou', meaning: '課程・上課' },
+          { jp: '宿題（しゅくだい）', ro: 'shukudai', meaning: '作業' },
+          { jp: '試験（しけん）', ro: 'shiken', meaning: '考試' },
+          { jp: '成績（せいせき）', ro: 'seiseki', meaning: '成績' },
+          { jp: 'クラブ・部活', ro: 'kurabu/bukatsu', meaning: '社團活動' },
+          { jp: '休み時間（やすみじかん）', ro: 'yasumi jikan', meaning: '休息時間' },
+          { jp: '卒業（そつぎょう）', ro: 'sotsugyou', meaning: '畢業' },
+          { jp: '入学（にゅうがく）', ro: 'nyuugaku', meaning: '入學' },
+        ]
+      },
+      {
+        label: '興趣與休閒',
+        items: [
+          { jp: '映画を見る', ro: 'eiga wo miru', meaning: '看電影' },
+          { jp: '音楽を聴く（おんがくをきく）', ro: 'ongaku wo kiku', meaning: '聽音樂' },
+          { jp: '料理をする（りょうりをする）', ro: 'ryouri wo suru', meaning: '做料理' },
+          { jp: '旅行（りょこう）', ro: 'ryokou', meaning: '旅行' },
+          { jp: '読書（どくしょ）', ro: 'dokusho', meaning: '讀書' },
+          { jp: 'スポーツをする', ro: 'supootsu wo suru', meaning: '做運動' },
+          { jp: '絵を描く（えをかく）', ro: 'e wo kaku', meaning: '畫畫' },
+          { jp: 'ゲームをする', ro: 'geemu wo suru', meaning: '打電動' },
+        ]
+      }
+    ]
+  },
+  {
+    id: 37, phase: 3,
+    title: 'N5 模擬考①：文字・語彙',
+    subtitle: '假名辨識・漢字讀音',
+    desc: 'N5 文字語彙類模擬試題，包含假名辨認與漢字讀音。',
+    type: 'review',
+    groups: []
+  },
+  {
+    id: 38, phase: 3,
+    title: 'N5 模擬考②：文法',
+    subtitle: '助詞填空・句型選擇',
+    desc: 'N5 文法類模擬試題，測驗助詞選用與句型理解。',
+    type: 'review',
+    groups: []
+  },
+  {
+    id: 39, phase: 3,
+    title: 'N5 模擬考③：讀解',
+    subtitle: '短文理解・圖表判讀',
+    desc: 'N5 讀解類模擬試題，測驗短文理解能力。',
+    type: 'review',
+    groups: []
+  },
+  {
+    id: 40, phase: 3,
+    title: 'N5 全程總複習',
+    subtitle: '五十音→文法→漢字→模擬考 全面衝刺',
+    desc: '從第 1 到 39 堂的全部內容綜合複習，準備 N5 考試！',
+    phase: 3,
+    type: 'review',
+    groups: []
+  }
+];
+
+// ============================================================
+// SPEECH
+// ============================================================
+let _jaVoice = null;
+let _ttsAudio = null;
+
+function _loadJaVoice() {
+  const voices = speechSynthesis.getVoices();
+  _jaVoice = voices.find(v => v.lang === 'ja-JP') ||
+             voices.find(v => v.lang.startsWith('ja')) ||
+             null;
+}
+
+if (window.speechSynthesis) {
+  speechSynthesis.addEventListener('voiceschanged', _loadJaVoice);
+  _loadJaVoice();
+}
+
+function speak(text) {
+  if (!text) return;
+  if (!_jaVoice) _loadJaVoice();
+
+  if (_jaVoice) {
+    // 系統有日文語音 → 使用 Web Speech API
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = 0.85;
+    u.voice = _jaVoice;
+    speechSynthesis.speak(u);
+  } else {
+    // 後備：Google Translate TTS（不需 API key）
+    if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio = null; }
+    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q=' +
+                encodeURIComponent(text);
+    _ttsAudio = new Audio(url);
+    _ttsAudio.play().catch(() => {});
+  }
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  currentLesson: null,
+  currentTab: 'study',
+  fcIndex: 0,
+  fcFlipped: false,
+  fcItems: [],
+  quizItems: [],
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswered: false,
+  progress: JSON.parse(localStorage.getItem('jp-n5-progress') || '{}')
+};
+
+function saveProgress() {
+  localStorage.setItem('jp-n5-progress', JSON.stringify(state.progress));
+}
+
+// ============================================================
+// HELPERS: flatten lesson items for flashcard / quiz
+// ============================================================
+function getLessonItems(lesson) {
+  if (lesson.type === 'kana') {
+    const items = [];
+    lesson.groups.forEach(g => {
+      g.items.forEach(([jp, ro]) => {
+        items.push({ front: jp, back: ro, meaning: '' });
+      });
+    });
+    return items;
+  }
+  if (lesson.type === 'compound') {
+    const items = [];
+    lesson.combos.forEach(c => {
+      c.items.forEach(([jp, ro]) => {
+        items.push({ front: jp, back: ro, meaning: '' });
+      });
+    });
+    if (lesson.vocabExamples) {
+      lesson.vocabExamples.forEach(v => {
+        items.push({ front: v.jp, back: v.ro, meaning: v.meaning });
+      });
+    }
+    return items;
+  }
+  if (lesson.type === 'vocab') {
+    const items = [];
+    lesson.groups.forEach(g => {
+      g.items.forEach(v => {
+        items.push({ front: v.jp, back: v.ro, meaning: v.meaning });
+      });
+    });
+    return items;
+  }
+  if (lesson.type === 'grammar') {
+    return (lesson.items || []).map(it => ({
+      front: it.front, back: it.back, meaning: it.meaning || it.back,
+      example: it.example, translation: it.translation
+    }));
+  }
+  if (lesson.type === 'review') {
+    const items = [];
+    const phase = lesson.phase || 1;
+    const prevLessons = LESSONS.filter(l => l.id < lesson.id && l.type !== 'review');
+    prevLessons.forEach(l => {
+      const sub = getLessonItems(l).slice(0, 5);
+      items.push(...sub);
+    });
+    return shuffle([...items]);
+  }
+  return [];
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ============================================================
+// RENDER SIDEBAR
+// ============================================================
+function renderSidebar() {
+  const list = document.getElementById('lesson-list');
+  const phaseLabels = { 1: '第一階段：文字與發音', 2: '第二階段：N5 文法', 3: '第三階段：情境與模擬考' };
+  let html = '';
+  let lastPhase = 0;
+  LESSONS.forEach(l => {
+    const ph = l.phase || 1;
+    if (ph !== lastPhase) {
+      html += `<div class="phase-divider">${phaseLabels[ph]}</div>`;
+      lastPhase = ph;
+    }
+    const done = state.progress[l.id];
+    const active = state.currentLesson && state.currentLesson.id === l.id;
+    html += `<button class="lesson-btn${done ? ' done' : ''}${active ? ' active' : ''}" onclick="loadLesson(${l.id})">
+      <div class="num">${done ? '✓' : l.id}</div>
+      <div class="info">
+        <div class="title">${l.title}</div>
+        <div class="sub">${l.subtitle}</div>
+      </div>
+    </button>`;
+  });
+  list.innerHTML = html;
+
+  const total = LESSONS.length;
+  const done = Object.keys(state.progress).length;
+  document.getElementById('progress-text').textContent = `${done} / ${total} 堂`;
+  document.getElementById('progress-bar-fill').style.width = `${Math.round(done / total * 100)}%`;
+}
+
+// ============================================================
+// LOAD LESSON
+// ============================================================
+function loadLesson(id) {
+  state.currentLesson = LESSONS.find(l => l.id === id);
+  state.currentTab = 'study';
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+
+  const phaseNames = { 1: '第一階段', 2: '第二階段', 3: '第三階段' };
+  const ph = state.currentLesson.phase || 1;
+  document.querySelector('#lesson-header .phase').textContent = phaseNames[ph] || '';
+  document.getElementById('lesson-title').innerHTML =
+    `第 ${id} 堂　${state.currentLesson.title}` +
+    (state.progress[id] ? ' <span class="done-badge">✓ 完成</span>' : '');
+  document.getElementById('lesson-subtitle').textContent = state.currentLesson.desc;
+  document.getElementById('tab-bar').style.display = '';
+
+  // Render all tabs
+  renderStudy();
+  document.getElementById('flashcard-view').style.display = 'none';
+  document.getElementById('quiz-view').style.display = 'none';
+  document.getElementById('study-view').style.display = '';
+
+  setActiveTab('study');
+  renderSidebar();
+}
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(tab) {
+  state.currentTab = tab;
+  setActiveTab(tab);
+  document.getElementById('study-view').style.display = tab === 'study' ? '' : 'none';
+  document.getElementById('flashcard-view').style.display = tab === 'flashcard' ? '' : 'none';
+  document.getElementById('quiz-view').style.display = tab === 'quiz' ? '' : 'none';
+
+  if (tab === 'flashcard') renderFlashcard();
+  if (tab === 'quiz') startQuiz();
+}
+
+function setActiveTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    const tabs = ['study', 'flashcard', 'quiz'];
+    btn.classList.toggle('active', tabs[i] === tab);
+  });
+}
+
+// ============================================================
+// STUDY MODE
+// ============================================================
+function renderStudy() {
+  const l = state.currentLesson;
+  let html = '';
+
+  if (l.type === 'kana') {
+    if (l.rules) {
+      html += '<div class="section-label">學習要點</div>';
+      l.rules.forEach(r => {
+        html += `<div class="rule-box"><h4>${r.title}</h4><p>${r.body}</p></div>`;
+      });
+    }
+    l.groups.forEach(g => {
+      html += `<div class="section-label">${g.label}</div><div class="kana-grid">`;
+      g.items.forEach(([jp, ro]) => {
+        html += `<div class="kana-card" data-speak="${jp}" onclick="speak(this.dataset.speak)"><span class="speak-icon">🔊</span><div class="jp">${jp}</div><div class="ro">${ro}</div></div>`;
+      });
+      html += '</div>';
+    });
+  }
+
+  else if (l.type === 'compound') {
+    html += '<div class="section-label">學習要點</div>';
+    l.rules.forEach(r => {
+      html += `<div class="rule-box"><h4>${r.title}</h4><p>${r.body}</p></div>`;
+    });
+
+    html += '<div class="section-label">拗音一覽表</div>';
+    html += '<div style="overflow-x:auto;margin-bottom:20px"><table class="combination-table"><thead><tr><th>基礎音</th><th>+や</th><th>+ゆ</th><th>+よ</th></tr></thead><tbody>';
+    l.combos.forEach(c => {
+      html += `<tr><td style="cursor:pointer" data-speak="${c.base}" onclick="speak(this.dataset.speak)">${c.base}</td>`;
+      c.items.forEach(([jp, ro]) => {
+        html += `<td style="cursor:pointer" data-speak="${jp}" onclick="speak(this.dataset.speak)"><div style="font-size:20px">${jp}</div><div style="font-size:11px;color:var(--muted)">${ro}</div></td>`;
+      });
+      html += '</tr>';
+    });
+    html += '</tbody></table></div>';
+
+    if (l.vocabExamples) {
+      html += '<div class="section-label">例詞</div><div class="vocab-grid">';
+      l.vocabExamples.forEach(v => {
+        html += `<div class="vocab-card"><div class="jp">${v.jp}</div><div class="reading">${v.ro}</div><div class="meaning">${v.meaning}</div></div>`;
+      });
+      html += '</div>';
+    }
+  }
+
+  else if (l.type === 'grammar') {
+    if (l.notes) html += `<div class="rule-box"><h4>📌 學習要點</h4><p>${l.notes}</p></div>`;
+    html += '<div class="section-label">句型詳解（點擊聆聽）</div>';
+    (l.items || []).forEach(it => {
+      html += `<div class="grammar-card" data-speak="${it.front}" onclick="speak(this.dataset.speak)">
+        <div class="pattern">${it.front}</div>
+        <div class="meaning">${it.meaning || it.back}</div>
+        <div class="example" data-speak="${it.example}" onclick="event.stopPropagation();speak(this.dataset.speak)" title="點擊朗讀例句">
+          <div class="jp">例：${it.example}</div>
+          <div class="tr">${it.translation}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  else if (l.type === 'vocab') {
+    l.groups.forEach(g => {
+      html += `<div class="section-label">${g.label}</div><div class="vocab-grid">`;
+      g.items.forEach(v => {
+        html += `<div class="vocab-card" data-speak="${v.jp}" onclick="speak(this.dataset.speak)">
+          <div class="jp">🔊 ${v.jp}</div>
+          <div class="reading">${v.ro}</div>
+          <div class="meaning">${v.meaning}</div>
+          ${v.example ? `<div class="example">${v.example}</div>` : ''}
+        </div>`;
+      });
+      html += '</div>';
+    });
+    if (l.loanwords) {
+      html += '<div class="section-label">常見外來語練習</div><div class="vocab-grid">';
+      l.loanwords.forEach(v => {
+        html += `<div class="vocab-card" data-speak="${v.jp}" onclick="speak(this.dataset.speak)"><div class="jp">🔊 ${v.jp}</div><div class="reading">${v.ro}</div><div class="meaning">${v.meaning}</div></div>`;
+      });
+      html += '</div>';
+    }
+  }
+
+  else if (l.type === 'review') {
+    const prevLessons = LESSONS.filter(s => s.id < l.id && s.type !== 'review');
+    html += `<div class="rule-box">
+      <h4>🎉 ${l.title}</h4>
+      <p>${l.desc}</p>
+      <p style="margin-top:10px">點選「單字卡」複習，或直接點「測驗」挑戰綜合題！</p>
+    </div>`;
+    html += '<div class="section-label">複習清單</div>';
+    prevLessons.forEach(sub => {
+      const done = state.progress[sub.id];
+      html += `<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;margin-bottom:8px">
+        <span style="color:${done ? 'var(--green)' : 'var(--muted)'};font-size:16px">${done ? '✅' : '⬜'}</span>
+        <div>
+          <div style="font-size:13px;font-weight:600">第${sub.id}堂 ${sub.title}</div>
+          <div style="font-size:11px;color:var(--muted)">${sub.subtitle}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  document.getElementById('study-view').innerHTML = html;
+}
+
+// ============================================================
+// FLASHCARD MODE
+// ============================================================
+function renderFlashcard() {
+  const items = getLessonItems(state.currentLesson);
+  state.fcItems = [...items];
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  renderFcCard();
+}
+
+function renderFcCard() {
+  const items = state.fcItems;
+  const idx = state.fcIndex;
+  const item = items[idx];
+  const total = items.length;
+
+  const html = `
+    <div id="fc-progress">${idx + 1} / ${total}</div>
+    <div id="fc-card-wrap" onclick="flipCard()">
+      <div id="fc-inner">
+        <div class="fc-face" id="fc-front">
+          <div class="char">${item.front}</div>
+          <div class="hint">點擊翻面查看答案</div>
+        </div>
+        <div class="fc-face" id="fc-back">
+          <div class="reading">${item.back}</div>
+          ${item.meaning ? `<div class="meaning">${item.meaning}</div>` : ''}
+        </div>
+      </div>
+    </div>
+    <div id="fc-controls">
+      <button class="fc-btn" onclick="fcNav(-1)" ${idx === 0 ? 'disabled style="opacity:.4"' : ''}>← 上一張</button>
+      <button class="fc-btn primary" onclick="fcNav(1)">${idx === total - 1 ? '完成 🎉' : '下一張 →'}</button>
+    </div>
+    <button id="fc-shuffle-btn" onclick="fcShuffle()">🔀 隨機排列</button>
+  `;
+
+  document.getElementById('flashcard-view').innerHTML = html;
+  if (state.fcFlipped) document.getElementById('fc-inner').classList.add('flipped');
+}
+
+function flipCard() {
+  state.fcFlipped = !state.fcFlipped;
+  const inner = document.getElementById('fc-inner');
+  if (inner) inner.classList.toggle('flipped', state.fcFlipped);
+  if (state.fcFlipped) {
+    const item = state.fcItems[state.fcIndex];
+    if (item) speak(item.front);
+  }
+}
+
+function fcNav(dir) {
+  const total = state.fcItems.length;
+  state.fcIndex = Math.max(0, Math.min(total - 1, state.fcIndex + dir));
+  state.fcFlipped = false;
+  if (dir === 1 && state.fcIndex === total - 1) {
+    // Mark as done when reaching last card
+    markDone();
+  }
+  renderFcCard();
+}
+
+function fcShuffle() {
+  state.fcItems = shuffle([...state.fcItems]);
+  state.fcIndex = 0;
+  state.fcFlipped = false;
+  renderFcCard();
+}
+
+// ============================================================
+// QUIZ MODE
+// ============================================================
+function startQuiz() {
+  const all = getLessonItems(state.currentLesson);
+  const pool = shuffle([...all]);
+  state.quizItems = pool.slice(0, Math.min(10, pool.length));
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  state.quizAnswered = false;
+  renderQuizQ();
+}
+
+function renderQuizQ() {
+  const items = state.quizItems;
+  const idx = state.quizIndex;
+
+  if (idx >= items.length) {
+    renderQuizResult();
+    return;
+  }
+
+  const q = items[idx];
+  const total = items.length;
+
+  // 有 meaning 的題目考意思，純假名題考讀音
+  const isVocab = !!q.meaning;
+  const getKey = item => isVocab ? item.meaning : item.back;
+
+  // Build 4 options: 1 correct + 3 wrong（確保選項唯一）
+  const allItems = getLessonItems(state.currentLesson);
+  const usedKeys = new Set([getKey(q)]);
+  const others = shuffle(allItems.filter(i => {
+    const k = getKey(i);
+    if (usedKeys.has(k)) return false;
+    usedKeys.add(k);
+    return true;
+  })).slice(0, 3);
+  const options = shuffle([q, ...others]);
+
+  const pct = (idx / total) * 100;
+  state.quizCorrect = getKey(q);
+
+  const questionText = isVocab ? '以下字/詞的意思是？' : '以下字/詞的讀音是？';
+  const feedbackCorrect = isVocab ? q.meaning : q.back;
+
+  const html = `
+    <div id="quiz-progress-wrap">
+      <div id="quiz-progress-bar-bg"><div id="quiz-progress-bar-fill" style="width:${pct}%"></div></div>
+      <span id="quiz-q-num">${idx + 1} / ${total}</span>
+    </div>
+    <div id="quiz-question">${questionText}</div>
+    <div id="quiz-question-char">${q.front}</div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div id="quiz-feedback"></div>
+    <button id="quiz-next-btn" onclick="nextQuiz()" style="display:none">繼續 →</button>
+  `;
+
+  document.getElementById('quiz-view').innerHTML = html;
+  state.quizAnswered = false;
+
+  const container = document.getElementById('quiz-options');
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.dataset.value = getKey(opt);
+    btn.textContent = getKey(opt);
+    btn.addEventListener('click', () => answerQuiz(btn));
+    container.appendChild(btn);
+  });
+}
+
+function answerQuiz(clickedBtn) {
+  if (state.quizAnswered) return;
+  state.quizAnswered = true;
+
+  const chosen = clickedBtn.dataset.value;
+  const correct = state.quizCorrect;
+  const isCorrect = chosen === correct;
+
+  document.querySelectorAll('.quiz-option').forEach(btn => {
+    btn.disabled = true;
+    if (btn.dataset.value === correct) btn.classList.add('correct');
+    else if (btn === clickedBtn) btn.classList.add('wrong');
+  });
+
+  if (isCorrect) {
+    state.quizScore++;
+    document.getElementById('quiz-feedback').innerHTML =
+      '<span style="color:var(--green);font-weight:700">✓ 正確！</span>';
+    // 發音後自動跳下一題
+    const q = state.quizItems[state.quizIndex];
+    speak(q.front);
+    setTimeout(() => nextQuiz(), 1400);
+  } else {
+    document.getElementById('quiz-feedback').innerHTML =
+      `<span style="color:var(--accent);font-weight:700">✗ 正確答案是「${correct}」</span>`;
+    document.getElementById('quiz-next-btn').style.display = 'block';
+  }
+}
+
+function nextQuiz() {
+  state.quizIndex++;
+  state.quizAnswered = false;
+  renderQuizQ();
+}
+
+function renderQuizResult() {
+  const score = state.quizScore;
+  const total = state.quizItems.length;
+  const pct = Math.round((score / total) * 100);
+  const pass = pct >= 70;
+
+  if (pass) markDone();
+
+  const msg = pct === 100 ? '完美！全部答對 🎉'
+    : pct >= 80 ? '非常好！繼續加油！'
+    : pct >= 60 ? '還不錯，再複習一下！'
+    : '繼續努力，多練習單字卡！';
+
+  document.getElementById('quiz-view').innerHTML = `
+    <div id="quiz-result">
+      <div class="score-circle">
+        <div class="score-num">${score}/${total}</div>
+        <div class="score-label">答對題數</div>
+      </div>
+      <h3>${msg}</h3>
+      <p>得分率 ${pct}%${pass ? '　<span class="done-badge">✓ 通過</span>' : ''}</p>
+      <div class="btn-row">
+        <button class="fc-btn" onclick="startQuiz()">🔁 再測一次</button>
+        <button class="fc-btn primary" onclick="switchTab('flashcard')">🃏 複習單字卡</button>
+      </div>
+    </div>
+  `;
+}
+
+function markDone() {
+  if (!state.progress[state.currentLesson.id]) {
+    state.progress[state.currentLesson.id] = true;
+    saveProgress();
+    // Update title badge
+    document.getElementById('lesson-title').innerHTML =
+      `第 ${state.currentLesson.id} 堂　${state.currentLesson.title} <span class="done-badge">✓ 完成</span>`;
+    renderSidebar();
+  }
+}
+
+// ============================================================
+// KEYBOARD SHORTCUTS
+// ============================================================
+document.addEventListener('keydown', e => {
+  if (state.currentTab === 'flashcard') {
+    if (e.key === 'ArrowRight' || e.key === 'l') fcNav(1);
+    if (e.key === 'ArrowLeft' || e.key === 'h') fcNav(-1);
+    if (e.key === ' ') { e.preventDefault(); flipCard(); }
+  }
+  if (state.currentTab === 'quiz' && state.quizAnswered) {
+    if (e.key === 'Enter') nextQuiz();
+  }
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderSidebar();
+
+// Auto-load first incomplete lesson or first lesson
+const firstIncomplete = LESSONS.find(l => !state.progress[l.id]);
+if (firstIncomplete) loadLesson(firstIncomplete.id);
+else loadLesson(1);
+</script>
+</body>
+</html>
