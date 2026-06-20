@@ -660,7 +660,7 @@
     #main { padding: 16px; }
   }
 </style>
-<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE" defer></script>
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE"></script>
 </head>
 <body>
 
@@ -1585,27 +1585,19 @@ if (window.speechSynthesis) {
 
 function speak(text) {
   if (!text) return;
+  // 優先用 ResponsiveVoice（跨平台日文語音，不依賴 OS 語音包）
+  if (window.responsiveVoice) {
+    responsiveVoice.speak(text, 'Japanese Female', { rate: 0.85 });
+    return;
+  }
+  // 備援：Web Speech API，必須找到日文語音才說，否則不發音
   if (window.speechSynthesis) {
-    // Chrome 雲端 TTS：即使沒安裝日文語音包也能發音
+    if (!_jaVoice) _loadJaVoice();
+    if (!_jaVoice) return; // 沒有日文語音，靜默（避免說中文）
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'ja-JP';
-    u.rate = 0.85;
-    if (!_jaVoice) _loadJaVoice();
-    if (_jaVoice) u.voice = _jaVoice; // 若有本機日文語音則指定，否則讓瀏覽器自選
+    u.lang = 'ja-JP'; u.rate = 0.85; u.voice = _jaVoice;
     speechSynthesis.speak(u);
-    // 若 1.5 秒後仍無聲（部分 Firefox），嘗試 ResponsiveVoice 備援
-    u.onerror = () => _rvSpeak(text);
-  } else {
-    _rvSpeak(text);
-  }
-}
-
-function _rvSpeak(text) {
-  if (window.responsiveVoice) {
-    responsiveVoice.speak(text, 'Japanese Female', { rate: 0.9 });
-  } else if (_ttsAudio) {
-    _ttsAudio.pause();
   }
 }
 
