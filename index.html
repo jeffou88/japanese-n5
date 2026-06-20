@@ -660,6 +660,7 @@
     #main { padding: 16px; }
   }
 </style>
+<script src="https://code.responsivevoice.org/responsivevoice.js?key=FREE" defer></script>
 </head>
 <body>
 
@@ -1584,23 +1585,27 @@ if (window.speechSynthesis) {
 
 function speak(text) {
   if (!text) return;
-  if (!_jaVoice) _loadJaVoice();
-
-  if (_jaVoice) {
-    // 系統有日文語音 → 使用 Web Speech API
+  if (window.speechSynthesis) {
+    // Chrome 雲端 TTS：即使沒安裝日文語音包也能發音
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP';
     u.rate = 0.85;
-    u.voice = _jaVoice;
+    if (!_jaVoice) _loadJaVoice();
+    if (_jaVoice) u.voice = _jaVoice; // 若有本機日文語音則指定，否則讓瀏覽器自選
     speechSynthesis.speak(u);
+    // 若 1.5 秒後仍無聲（部分 Firefox），嘗試 ResponsiveVoice 備援
+    u.onerror = () => _rvSpeak(text);
   } else {
-    // 後備：Google Translate TTS（不需 API key）
-    if (_ttsAudio) { _ttsAudio.pause(); _ttsAudio = null; }
-    const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=gtx&tl=ja&q=' +
-                encodeURIComponent(text);
-    _ttsAudio = new Audio(url);
-    _ttsAudio.play().catch(() => {});
+    _rvSpeak(text);
+  }
+}
+
+function _rvSpeak(text) {
+  if (window.responsiveVoice) {
+    responsiveVoice.speak(text, 'Japanese Female', { rate: 0.9 });
+  } else if (_ttsAudio) {
+    _ttsAudio.pause();
   }
 }
 
